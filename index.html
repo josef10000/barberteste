@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dom Navalha Premium - A melhor experiência de barbearia no Centro de Carapicuíba. Estacionamento conveniado, ambiente moderno e serviços de alta qualidade. Agende agora!">
+    <meta name="keywords" content="barbearia carapicuiba, corte masculino carapicuiba, barba toalha quente, dom navalha premium, barbeiro centro carapicuiba">
+    
+    <title>Dom Navalha Premium | Barbearia de Elite em Carapicuíba</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Paleta Refinada Premium */
+            --black: #0A0A0B;
+            --lead: #141416;
+            --lead-light: #1C1C1F;
+            --gold: #C8A96B;
+            --gold-light: #DFBC7A;
+            --gold-dark: #A68A53;
+            --white: #F8F8F8;
+            --gray: #A0A0A5;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased; /* Melhora a nitidez do texto */
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Buttons Premium --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+            cursor: pointer;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            /* Efeito dourado metálico */
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+            color: var(--black);
+            border: none;
+            box-shadow: 0 4px 15px rgba(200, 169, 107, 0.2);
+            text-shadow: 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #F0CE8D 0%, var(--gold-light) 50%, var(--gold) 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(200, 169, 107, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(200, 169, 107, 0.05);
+            color: var(--white);
+            border-color: var(--white);
+            box-shadow: 0 0 15px rgba(200, 169, 107, 0.1) inset;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #25D366, #1EBE5D);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 20px 0;
+            background: rgba(10, 10, 11, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(200, 169, 107, 0.1);
+            transition: var(--transition);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            text-shadow: 0 2px 10px rgba(200,169,107,0.2);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            min-height: 750px;
+            /* Fundo ligeiramente mais escuro para destacar o texto e os botões */
+            background: linear-gradient(rgba(10, 10, 11, 0.85), rgba(10, 10, 11, 0.75)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 140px; 
+        }
+
+        .hero-content {
+            max-width: 850px;
+            padding-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 7vw, 4.2rem);
+            margin-bottom: 25px;
+            line-height: 1.15; 
+            padding-top: 10px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 20px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(200, 169, 107, 0.05);
+            padding: 10px 20px;
+            border-left: 3px solid var(--gold);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            backdrop-filter: blur(5px);
+            font-weight: 500;
+        }
+
+        /* --- Sections General --- */
+        section {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header span {
+            color: var(--gray);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+
+        /* --- Experience --- */
+        .exp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .exp-image {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 25px 25px 0 var(--lead);
+        }
+
+        .exp-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: contrast(1.1) brightness(0.9);
+        }
+
+        .exp-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .exp-text p {
+            margin-bottom: 20px;
+            color: var(--gray);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* --- Diferenciais --- */
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .diff-card {
+            background: linear-gradient(145deg, var(--lead), var(--black));
+            padding: 45px 35px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+            transition: var(--transition);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .diff-card:hover {
+            border-color: rgba(200, 169, 107, 0.3);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 20px rgba(200,169,107,0.05) inset;
+        }
+
+        .diff-card i {
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-bottom: 25px;
+            filter: drop-shadow(0 2px 10px rgba(200,169,107,0.2));
+        }
+
+        .diff-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        .diff-card p {
+            font-size: 0.95rem;
+            color: var(--gray);
+            font-weight: 300;
+        }
+
+        /* --- Services --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .service-card {
+            background-color: var(--lead);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(200, 169, 107, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .service-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 2px solid var(--gold);
+            filter: grayscale(0.3) contrast(1.1);
+        }
+
+        .service-body {
+            padding: 35px 30px;
+            flex-grow: 1;
+        }
+
+        .service-body h3 {
+            font-size: 1.5rem;
+        }
+
+        .service-price {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 15px;
+            display: block;
+        }
+
+        /* --- Price Table --- */
+        .price-table-container {
+            max-width: 800px;
+            margin: 60px auto 0;
+            background: linear-gradient(145deg, var(--lead), var(--black));
+            padding: 50px;
+            border-radius: 8px;
+            border: 1px solid rgba(200, 169, 107, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 0;
+            border-bottom: 1px dashed rgba(200, 169, 107, 0.2);
+            font-size: 1.05rem;
+        }
+
+        .price-row:last-child {
+            border-bottom: none;
+        }
+
+        .price-label { font-weight: 400; color: var(--white); }
+        .price-value { color: var(--gold); font-weight: 700; }
+
+        /* --- Gallery --- */
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .gallery-item {
+            flex: 1;
+            min-width: 300px;
+            /* Largura máxima controlada para não perder qualidade e manter proporção de retrato */
+            max-width: 420px; 
+            height: 550px;
+            background-size: cover;
+            /* Centralizado no topo para focar no rosto/corte, caso a imagem seja longa */
+            background-position: center top; 
+            border-radius: 6px;
+            cursor: pointer;
+            
+            /* Filtro Preto e Branco Constante */
+            filter: grayscale(100%) contrast(1.05);
+            transition: var(--transition);
+            
+            /* Moldura Premium */
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            position: relative;
+        }
+
+        /* Adiciona um leve brilho no interior da imagem */
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+            pointer-events: none;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            /* Mantém a Preto e Branco, mas aumenta um pouco a luminosidade e contraste */
+            filter: grayscale(100%) contrast(1.15) brightness(1.1);
+            transform: scale(1.02);
+            border-color: rgba(200, 169, 107, 0.5);
+            z-index: 10;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .gallery-item:hover::after {
+            box-shadow: inset 0 0 15px rgba(200,169,107,0.2);
+        }
+
+        /* --- Testimonials --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testi-card {
+            background: linear-gradient(145deg, var(--lead), var(--lead-light));
+            padding: 40px;
+            border-top: 4px solid var(--gold);
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .stars {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .testi-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            color: var(--white);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .testi-author {
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- Location --- */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .loc-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+
+        .loc-item {
+            margin-bottom: 25px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .loc-item i {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-top: 2px;
+        }
+
+        .loc-item strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .loc-item div {
+            color: var(--gray);
+            font-weight: 300;
+        }
+
+        .map-wrapper {
+            width: 100%;
+            height: 450px;
+            border: 2px solid rgba(200, 169, 107, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            filter: grayscale(1) invert(0.92) contrast(1.2);
+        }
+
+        /* --- Final CTA --- */
+        .final-cta {
+            background: linear-gradient(rgba(200, 169, 107, 0.92), rgba(200, 169, 107, 0.98)), url('https://images.unsplash.com/photo-1512690199101-83749a74681c?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+            text-align: center;
+            color: var(--black);
+            padding: 130px 0;
+        }
+
+        .final-cta h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--black);
+            text-shadow: 0 2px 10px rgba(255,255,255,0.3);
+        }
+
+        .final-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 45px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 600;
+            color: #1A1A1D;
+        }
+
+        .final-cta .btn-primary {
+            background: var(--black);
+            color: var(--gold);
+            font-size: 1.1rem;
+            padding: 22px 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-shadow: none;
+        }
+
+        .final-cta .btn-primary:hover {
+            background: #1A1A1D;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 0 40px;
+            background-color: #050505;
+            border-top: 1px solid rgba(200, 169, 107, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            background-color: var(--lead);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--gold);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+            border-color: var(--gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.9s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 992px) {
+            .exp-grid, .location-grid { grid-template-columns: 1fr; gap: 40px;}
+            header nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .footer-grid { grid-template-columns: 1fr; gap: 50px; }
+            section { padding: 80px 0; }
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding-top: 120px; }
+            .hero h1 { font-size: 2.5rem; line-height: 1.2; }
+            .hero-badges { display: none; }
+            .section-header h2 { font-size: 2.2rem; }
+            .gallery-item { flex: 0 0 100%; max-width: 100%; height: 450px; }
+            .final-cta h2 { font-size: 2.5rem; }
+            .price-table-container { padding: 30px 20px; }
+            .price-row { flex-direction: column; gap: 5px; text-align: center; padding: 15px 0;}
+            .loc-info h3 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5511999999999?text=Olá,%20gostaria%20de%20agendar%20um%20horário%20na%20Dom%20Navalha%20Premium." target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-flex">
+            <a href="#" class="logo brand-font">DOM NAVALHA</a>
+            <nav>
+                <ul>
+                    <li><a href="#experiencia">A Experiência</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#precos">Preços</a></li>
+                    <li><a href="#galeria">Galeria</a></li>
+                    <li><a href="#localizacao">Localização</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="https://wa.me/5511999999999" class="btn btn-outline" style="padding: 10px 24px; font-size: 0.75rem;">Agendar</a>
+                <i class="fas fa-bars mobile-menu-btn" id="menu-toggle"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Modal -->
+    <div id="mobile-menu" style="display:none; position:fixed; top:75px; left:0; width:100%; background:rgba(10, 10, 11, 0.98); backdrop-filter:blur(15px); z-index:99; padding:30px; border-bottom:1px solid var(--gold);">
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:25px; text-align:center;">
+            <li><a href="#experiencia" class="m-link" style="color:var(--white); text-decoration:none; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">A Experiência</a></li>
+            <li><a href="#servicos" class="m-link" style="color:var(--white); text-decoration:none; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">Serviços</a></li>
+            <li><a href="#precos" class="m-link" style="color:var(--white); text-decoration:none; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">Preços</a></li>
+            <li><a href="#galeria" class="m-link" style="color:var(--white); text-decoration:none; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">Galeria</a></li>
+            <li><a href="#localizacao" class="m-link" style="color:var(--white); text-decoration:none; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">Localização</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="reveal">Seu estilo merece mais que Um corte. <span>Merece experiência premium.</span></h1>
+                <p class="reveal">Na Dom Navalha Premium, você encontra barbeiros experientes, ambiente sofisticado e atendimento pensado para quem quer relaxar e sair com visual impecável.</p>
+                <div class="hero-btns reveal">
+                    <a href="https://wa.me/5511999999999" class="btn btn-primary">
+                        <i class="fab fa-whatsapp"></i> Agendar Horário
+                    </a>
+                </div>
+                <div class="hero-badges reveal">
+                    <div class="badge">Centro de Carapicuíba</div>
+                    <div class="badge">Estacionamento Conveniado</div>
+                    <div class="badge">Café ou Cerveja Grátis</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experiencia">
+        <div class="container">
+            <div class="exp-grid">
+                <div class="exp-image reveal">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074&auto=format&fit=crop" alt="Ambiente Barbearia Premium Dom Navalha">
+                </div>
+                <div class="exp-text reveal">
+                    <span style="color:var(--gold); font-weight:600; text-transform:uppercase; letter-spacing:3px; font-size:0.8rem; display:block; margin-bottom: 15px;">Muito além da navalha</span>
+                    <h3 class="brand-font">Uma experiência de alto padrão feita para você.</h3>
+                    <p>Localizada no coração de Carapicuíba, a Dom Navalha Premium não é apenas uma barbearia, é o seu novo refúgio urbano. Projetamos cada detalhe para oferecer o máximo conforto enquanto você renova o visual.</p>
+                    <p>Seja para um relaxamento rápido após o trabalho ou um momento especial de cuidado aos finais de semana com o seu filho, o nosso ambiente acolhedor e sofisticado garante que você saia melhor do que entrou.</p>
+                    <a href="https://wa.me/5511999999999" class="btn btn-outline" style="margin-top:25px;">Reserve o seu momento</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais Section -->
+    <section style="background-color: var(--lead-light); position: relative; border-top: 1px solid rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.02);">
+        <div class="container">
+            <div class="section-header reveal">
+                <span>Por que nos escolher?</span>
+                <h2 class="brand-font">Diferenciais Exclusivos</h2>
+                <p style="color: var(--gray); font-size: 1.1rem; font-weight: 300; max-width: 600px; margin: 0 auto;">Oferecemos o que há de melhor para o homem moderno que valoriza tempo e qualidade.</p>
+            </div>
+            <div class="diff-grid">
+                <div class="diff-card reveal">
+                    <i class="fas fa-beer"></i>
+                    <h3 class="brand-font">Welcome Drink</h3>
+                    <p>A sua primeira cerveja artesanal ou café expresso premium é por nossa conta.</p>
+                </div>
+                <div class="diff-card reveal">
+                    <i class="fas fa-gamepad"></i>
+                    <h3 class="brand-font">Espaço Lounge</h3>
+                    <p>Mesa de sinuca e poltronas confortáveis para tornar a sua espera um lazer.</p>
+                </div>
+                <div class="diff-card reveal">
+                    <i class="fas fa-couch"></i>
+                    <h3 class="brand-font">Massagem Relax</h3>
+                    <p>Cadeiras de massagem integradas ao lavatório para uma experiência completa.</p>
+                </div>
+                <div class="diff-card reveal">
+                    <i class="fas fa-medal"></i>
+                    <h3 class="brand-font">Expertise</h3>
+                    <p>Barbeiros com mais de 5 anos de experiência técnica e atendimento premium.</p>
+                </div>
+                <div class="diff-card reveal">
+                    <i class="fas fa-train"></i>
+                    <h3 class="brand-font">Localização</h3>
+                    <p>A poucos metros da estação principal no Centro de Carapicuíba.</p>
+                </div>
+                <div class="diff-card reveal">
+                    <i class="fas fa-car"></i>
+                    <h3 class="brand-font">Estacionamento</h3>
+                    <p>Não se preocupe com vaga. Temos estacionamento conveniado ao lado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos">
+        <div class="container">
+            <div class="section-header reveal">
+                <span>Conheça o nosso Menu</span>
+                <h2 class="brand-font">Serviços em Destaque</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-body">
+                        <h3 class="brand-font">Combo Chefe</h3>
+                        <p style="color: var(--gray); font-weight: 300; margin: 10px 0;">O nosso carro-chefe: Corte Degradê + Barboterapia completa com toalha quente.</p>
+                        <span class="service-price">R$ 95,00</span>
+                    </div>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-body">
+                        <h3 class="brand-font">Platinado Premium</h3>
+                        <p style="color: var(--gray); font-weight: 300; margin: 10px 0;">Descoloração global com proteção capilar para atingir o tom perfeito com saúde.</p>
+                        <span class="service-price">Sob Consulta</span>
+                    </div>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-body">
+                        <h3 class="brand-font">Alinhamento Facial</h3>
+                        <p style="color: var(--gray); font-weight: 300; margin: 10px 0;">Desenho da barba e alinhamento de sobrancelha para um visual limpo e moderno.</p>
+                        <span class="service-price">R$ 60,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price Table -->
+            <div class="price-table-container reveal" id="precos">
+                <h3 class="brand-font" style="text-align:center; margin-bottom:40px; color:var(--gold); font-size: 2rem;">Tabela de Valores</h3>
+                <div class="price-row"><span class="price-label">Corte de Cabelo</span><span class="price-value">R$ 50,00</span></div>
+                <div class="price-row"><span class="price-label">Barboterapia Luxo</span><span class="price-value">R$ 45,00</span></div>
+                <div class="price-row"><span class="price-label">Pai e Filho</span><span class="price-value">R$ 85,00</span></div>
+                <div style="text-align:center; margin-top:40px;">
+                    <a href="https://wa.me/5511999999999" class="btn btn-primary">Consultar todos os serviços</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" style="background-color: var(--lead-light); border-top: 1px solid rgba(255,255,255,0.02);">
+        <div class="container">
+            <div class="section-header reveal">
+                <span>As Nossas Obras</span>
+                <h2 class="brand-font">Galeria Dom Navalha</h2>
+            </div>
+            <div class="gallery-grid">
+                <!-- Imagens Atualizadas - Configuração Preto e Branco Fixa via CSS -->
+                <div class="gallery-item reveal" style="background-image: url('https://i.imgur.com/lbOeDmR.jpeg');"></div>
+                <div class="gallery-item reveal" style="background-image: url('https://i.imgur.com/m3xq2uo.jpeg');"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section>
+        <div class="container">
+            <div class="section-header reveal">
+                <span>Prova Social</span>
+                <h2 class="brand-font">Quem Frequenta, Recomenda</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testi-card reveal">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testi-text">"O melhor atendimento da região. Os barbeiros são profissionais excelentes e o espaço é incrível."</p>
+                    <span class="testi-author">— Rodrigo S.</span>
+                </div>
+                <div class="testi-card reveal">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testi-text">"Levo o meu filho todos os sábados. O ambiente é super respeitoso, limpo e extremamente sofisticado."</p>
+                    <span class="testi-author">— Marcelo Mendes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="localizacao" style="background-color: var(--lead-light);">
+        <div class="container">
+            <div class="location-grid">
+                <div class="loc-info reveal">
+                    <h3 class="brand-font">Visite a Nossa Unidade</h3>
+                    <div class="loc-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><strong style="color:var(--white);">Endereço</strong>Centro de Carapicuíba - SP<br>(Próximo à Estação CPTM)</div>
+                    </div>
+                    <div class="loc-item">
+                        <i class="fas fa-car"></i>
+                        <div><strong style="color:var(--white);">Estacionamento</strong>Conveniado gratuito para clientes durante o atendimento.</div>
+                    </div>
+                    <div style="display:flex; gap:15px; margin-top:40px;">
+                        <a href="https://maps.google.com" target="_blank" class="btn btn-outline">Traçar Rota no Mapa</a>
+                    </div>
+                </div>
+                <div class="map-wrapper reveal">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14633.243603417336!2d-46.8436531!3d-23.5384485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cf01c70e000000%3A0x0!2zMjPCsDMyJzE4LjQiUyA0NsKwNTAnMzcuMiJX!5e0!3m2!1spt-BR!2sbr!4v1625000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container reveal">
+            <h2 class="brand-font">Pronto para o próximo nível?</h2>
+            <p>Reserve o seu horário agora mesmo pelo WhatsApp e viva a experiência completa.</p>
+            <a href="https://wa.me/5511999999999?text=Olá,%20vi%20o%20site%20e%20quero%20agendar%20um%20horário." class="btn btn-primary">
+                <i class="fab fa-whatsapp"></i> Agendar o meu horário
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2 class="brand-font" style="color:var(--gold);">DOM NAVALHA</h2>
+                    <p style="color: var(--gray); font-size: 0.9rem; font-weight: 300; margin-top: 15px;">A barbearia que redefine o conceito de cuidado masculino. Estilo, conforto e tradição.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2024 Dom Navalha Premium. Todos os direitos reservados.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Animação de Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                // Ativa a animação quando o elemento está um pouco mais visível
+                if (elementTop < windowHeight - 80) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+
+        // Toggle do Menu Mobile
+        const menuBtn = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mLinks = document.querySelectorAll('.m-link');
+
+        menuBtn.addEventListener('click', () => {
+            if (mobileMenu.style.display === 'none' || mobileMenu.style.display === '') {
+                mobileMenu.style.display = 'block';
+                menuBtn.classList.replace('fa-bars', 'fa-times');
+            } else {
+                mobileMenu.style.display = 'none';
+                menuBtn.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+
+        mLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.style.display = 'none';
+                menuBtn.classList.replace('fa-times', 'fa-bars');
+            });
+        });
+        
+        // Efeito de sombra no header ao fazer scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.5)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
